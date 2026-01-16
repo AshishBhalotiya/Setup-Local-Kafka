@@ -1,0 +1,262 @@
+.health-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.health-overview-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.health-main-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.health-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.health-circle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(var(--accent-green) 0deg, var(--accent-green) calc(var(--health, 100) * 3.6deg), var(--border-primary) calc(var(--health, 100) * 3.6deg));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.health-circle.healthy::before {
+  --health: 100;
+}
+
+.health-circle.degraded::before {
+  background: conic-gradient(var(--accent-yellow) 0deg, var(--accent-yellow) calc(var(--health, 50) * 3.6deg), var(--border-primary) calc(var(--health, 50) * 3.6deg));
+}
+
+.health-circle-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.health-percent {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.health-label {
+  font-size: 0.813rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.health-summary h3 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.health-summary p {
+  color: var(--text-muted);
+}
+
+.health-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.health-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.health-stat-card .stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.health-stat-card .stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.health-stat-card .stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.health-stat-card .stat-label {
+  font-size: 0.813rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.cluster-info-section {
+  margin-bottom: 24px;
+}
+
+.cluster-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.cluster-info-item {
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.cluster-info-item .info-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.cluster-info-item .info-value {
+  font-size: 0.938rem;
+  color: var(--accent-cyan);
+}
+
+.brokers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.broker-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: all 0.2s ease;
+  animation: fadeIn 0.4s ease-out backwards;
+}
+
+.broker-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+
+.broker-card.healthy {
+  border-left: 3px solid var(--accent-green);
+}
+
+.broker-card.unhealthy {
+  border-left: 3px solid var(--accent-red);
+}
+
+.broker-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.broker-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.broker-status-dot.healthy {
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+.broker-status-dot.unhealthy {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+}
+
+.broker-id {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.broker-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.broker-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.broker-detail .detail-label {
+  font-size: 0.813rem;
+  color: var(--text-muted);
+}
+
+.broker-detail .detail-value {
+  font-size: 0.813rem;
+  color: var(--text-primary);
+}
+
+.broker-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.broker-status-badge.healthy {
+  background: rgba(110, 201, 168, 0.1);
+  color: var(--accent-green);
+}
+
+.broker-status-badge.unhealthy {
+  background: rgba(212, 129, 122, 0.1);
+  color: var(--accent-red);
+}
+
+@media (max-width: 1024px) {
+  .health-overview-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .health-stats {
+    grid-template-columns: 1fr;
+  }
+}
+

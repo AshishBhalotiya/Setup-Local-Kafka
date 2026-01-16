@@ -1,0 +1,115 @@
+.groups-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.group-id-cell {
+  font-size: 0.875rem;
+  color: var(--accent-cyan);
+  background: var(--bg-secondary);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.member-count {
+  font-family: var(--font-mono);
+}
+
+.protocol {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.coordinator {
+  font-size: 0.813rem;
+  color: var(--accent-purple);
+}
+
+.modal-large {
+  max-width: 700px;
+}
+
+.group-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.group-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.summary-item {
+  padding: 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.lag-highlight {
+  background: linear-gradient(135deg, rgba(212, 149, 108, 0.1), rgba(212, 129, 122, 0.06));
+  border: 1px solid var(--accent-orange);
+}
+
+.lag-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent-orange);
+}
+
+.loading-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.offsets-section h4 {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.lag-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  font-size: 0.813rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  background: rgba(110, 201, 168, 0.1);
+  color: var(--accent-green);
+  border-radius: 100px;
+}
+
+.lag-badge.has-lag {
+  background: rgba(212, 149, 108, 0.1);
+  color: var(--accent-orange);
+}
+
+.no-offsets {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+

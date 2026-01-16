@@ -1,3 +1,35 @@
-/node_modules/
-/.idea/
-/.github/
+# Dependencies
+node_modules/
+backend/venv/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+
+# PID files
+.backend.pid
+.frontend.pid
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+.github/instructions/wmt-copilot.instructions.md

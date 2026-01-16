@@ -1,7 +1,11 @@
+# Kafka Management UI - Docker Compose
+# Includes Zookeeper, Kafka, Backend API, and Frontend
+
 services:
+  # Zookeeper - Kafka coordination service
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.0
-    container_name: zookeeper
+    container_name: kafka-zookeeper
     ports:
       - "2181:2181"
     environment:
@@ -15,10 +19,14 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    volumes:
+      - zookeeper-data:/var/lib/zookeeper/data
+      - zookeeper-logs:/var/lib/zookeeper/log
 
+  # Apache Kafka Broker
   kafka:
     image: confluentinc/cp-kafka:7.6.0
-    container_name: kafka
+    container_name: kafka-broker
     depends_on:
       zookeeper:
         condition: service_healthy
@@ -51,33 +59,53 @@ services:
       retries: 10
       start_period: 30s
 
-  kafka-ui:
+  # Backend API (Python FastAPI)
+  backend:
     build:
-      context: .
-      dockerfile: ui.Dockerfile
-    container_name: kafka-ui
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kafka-backend
     depends_on:
       kafka:
         condition: service_healthy
     ports:
-      - "3333:3000"
+      - "8888:8888"
     environment:
       - KAFKA_BROKERS=kafka:29092
-      - NODE_ENV=production
-      - KAFKA_CLIENT_ID=kafka-ui-docker
+      - KAFKA_CLIENT_ID=kafka-management-ui
+      - PORT=8888
     networks:
       - kafka-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/info"]
+      test: ["CMD", "curl", "-f", "http://localhost:8888/api/health"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 60s
+      start_period: 30s
+
+  # Frontend (React + Vite with Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kafka-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3333:80"
+    environment:
+      - BACKEND_URL=http://backend:8888
+    networks:
+      - kafka-network
+    restart: unless-stopped
 
 networks:
   kafka-network:
     driver: bridge
 
 volumes:
+  zookeeper-data:
+  zookeeper-logs:
   kafka-data:

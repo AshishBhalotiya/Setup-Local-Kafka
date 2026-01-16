@@ -1,0 +1,212 @@
+/* Setup-Local-Kafka - Global Styles with Theme Support */
+
+/* Import shared theme first */
+@import '../../../shared-themes/base-theme.css';
+
+/* ========================================
+   KAFKA - Project Specific Variables
+   Stream/data flow aesthetic with teal accents
+   ======================================== */
+:root,
+[data-theme="dark"] {
+  /* Kafka stream colors - aliases to shared theme */
+  --accent-green: var(--accent-primary);
+  --accent-green-dim: rgba(110, 201, 168, 0.4);
+  --accent-cyan: var(--accent-secondary);
+  --accent-orange: var(--color-orange);
+  --accent-red: var(--color-error);
+  --accent-purple: var(--color-purple);
+  --accent-yellow: var(--color-warning);
+  
+  /* Kafka-specific backgrounds */
+  --bg-hover: var(--bg-card-hover);
+  
+  /* Borders - aliases */
+  --border-subtle: var(--border-secondary);
+  
+  /* Grid pattern - Very subtle */
+  --grid-color: var(--pattern-grid);
+}
+
+[data-theme="light"] {
+  /* Kafka stream colors - aliases to shared theme */
+  --accent-green: var(--accent-primary);
+  --accent-green-dim: rgba(74, 138, 110, 0.35);
+  --accent-cyan: var(--accent-secondary);
+  --accent-orange: var(--color-orange);
+  --accent-red: var(--color-error);
+  --accent-purple: var(--color-purple);
+  --accent-yellow: var(--color-warning);
+  
+  /* Kafka-specific backgrounds */
+  --bg-hover: var(--bg-card-hover);
+  
+  /* Borders - aliases */
+  --border-subtle: var(--border-secondary);
+  
+  /* Grid pattern - Very subtle */
+  --grid-color: var(--pattern-grid);
+}
+
+/* Common CSS variables */
+:root {
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Animated background grid */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-green-dim);
+  color: var(--text-primary);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+/* Button base */
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Input base */
+input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+/* Code/mono text */
+code, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px var(--accent-green-dim); }
+  50% { box-shadow: 0 0 20px var(--accent-green-dim), 0 0 30px var(--accent-green-dim); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-md);
+  animation: slideIn 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+}
+
+.toast.success {
+  border-color: var(--accent-green);
+  background: linear-gradient(135deg, rgba(110, 201, 168, 0.08), transparent);
+}
+
+.toast.error {
+  border-color: var(--accent-red);
+  background: linear-gradient(135deg, rgba(212, 129, 122, 0.08), transparent);
+}
+
+.toast.info {
+  border-color: var(--accent-cyan);
+  background: linear-gradient(135deg, rgba(106, 183, 198, 0.08), transparent);
+}
+
+[data-theme="light"] .toast.success {
+  background: linear-gradient(135deg, rgba(74, 138, 110, 0.08), transparent);
+}
+
+[data-theme="light"] .toast.error {
+  background: linear-gradient(135deg, rgba(158, 90, 85, 0.08), transparent);
+}
+
+[data-theme="light"] .toast.info {
+  background: linear-gradient(135deg, rgba(74, 122, 138, 0.08), transparent);
+}

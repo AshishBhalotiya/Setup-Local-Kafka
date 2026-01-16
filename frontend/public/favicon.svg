@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34d399"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Bright green background -->
+  <rect width="100" height="100" rx="20" fill="url(#wave)"/>
+  <!-- Wave/Stream lines in white -->
+  <path d="M10 35 Q25 22, 40 35 T70 35 T100 35" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <path d="M0 52 Q15 38, 30 52 T60 52 T90 52" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M10 68 Q25 82, 40 68 T70 68 T100 68" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+  <!-- Data dots -->
+  <circle cx="30" cy="52" r="6" fill="#fff"/>
+  <circle cx="60" cy="52" r="6" fill="#fff"/>
+</svg>
